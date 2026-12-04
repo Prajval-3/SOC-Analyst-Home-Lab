@@ -42,7 +42,7 @@ Through this practical exercise, I learned the basics of:
 - Configuration assessment
 
 ## 7. Screenshots
-Screenshots demonstrating the lab setup and observations will be added here.
+![Wazuh Agents Status](01-wazuh-agents-status.png))
 
 ## 8. Conclusion
 This exercise helped me understand how Wazuh can be used for centralized security monitoring in a SOC environment.
