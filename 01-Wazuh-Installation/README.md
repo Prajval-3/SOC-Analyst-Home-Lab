@@ -6,15 +6,21 @@ This project documents my hands-on experience setting up a Security Operations C
 The purpose of this lab is to understand endpoint monitoring, security event collection, alert analysis, and security configuration assessment.
 
 ## 2. Tools and Technologies
-- Wazuh SIEM (Server and Dashboard on Ubuntu)
+- Wazuh Server and Dashboard
 - Ubuntu Linux
-- Windows 11 (Wazuh Agent)
-- Kali Linux (Wazuh Agent)
+- Windows 11
+- Kali Linux
+- Wazuh Agents
 - Oracle VirtualBox
+- PowerShell
+- Linux Terminal
 
 ## 3. Lab Setup
-The Wazuh server is hosted on Ubuntu Linux.
-Windows 11 and Kali Linux are connected as monitored endpoints using Wazuh agents.
+- Installed Wazuh Server and Dashboard on Ubuntu Linux.
+- Installed Wazuh Agent on Windows 11 using PowerShell.
+- Installed Wazuh Agent on Kali Linux using Terminal.
+- Connected both endpoint agents to the Wazuh Server.
+- Verified agent connectivity through the Wazuh Dashboard.
 
 ## 4. Installation and Configuration
 - Installed and accessed the Wazuh dashboard.
