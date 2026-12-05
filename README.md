@@ -1,39 +1,42 @@
 # SOC Analyst Home Lab
 
-A practical cybersecurity portfolio documenting hands-on work in security monitoring, endpoint visibility, network analysis and detection engineering.
+A hands-on cybersecurity portfolio documenting practical work in endpoint monitoring, network intrusion detection, log collection and event review.
 
 **Career focus:** Entry-level SOC Analyst (L1) | Junior Security Analyst
 
 ## Projects
 
 ### 01. Wazuh Installation and Endpoint Monitoring
-Set up Wazuh monitoring and connected Windows 11 and Kali Linux agents, then checked agent connectivity in the dashboard.
 
-[View project documentation](./01-Wazuh-Installation/README.md)
+Set up a Wazuh monitoring environment, connected Windows 11 and Kali Linux agents, and checked their connectivity in the Wazuh dashboard.
 
-### 02. Suricata Network Detection and Wazuh Log Monitoring
-A network-monitoring practical using Suricata deployed on the Kali Linux agent, lab network configuration and Nmap-generated traffic. The Wazuh agent was configured to collect Suricata EVE JSON events.
+[View project documentation and evidence](./01-Wazuh-Installation/README.md)
 
-[View project documentation](./02-Suricata-Wazuh-Integration/README.md)
+### 02. Suricata Network Detection with Wazuh Log Visibility
+
+Deployed Suricata on a Kali Linux agent, used Nmap-generated network activity as test traffic, configured Wazuh collection of Suricata EVE JSON events, and reviewed the resulting records in Wazuh Discover.
+
+[View project documentation and screenshots](./02-Suricata-Wazuh-Integration/README.md)
 
 ## Tools and technologies
 
-- **SIEM / centralized monitoring:** Wazuh
+- **SIEM and centralized monitoring:** Wazuh
 - **Network intrusion detection:** Suricata
-- **Network reconnaissance / test traffic:** Nmap
+- **Network reconnaissance and test traffic:** Nmap
 - **Operating systems:** Kali Linux, Ubuntu Linux, Windows 11
 - **Virtualization:** Oracle VirtualBox
-- **Logs:** Suricata EVE JSON
+- **Log format:** Suricata EVE JSON
 
 ## Skills practised
 
 - Linux security-tool deployment and configuration
-- Network range and interface configuration
+- Endpoint agent setup and connectivity checks
 - Network reconnaissance fundamentals
-- IDS rules and event logging
-- JSON log collection with a Wazuh agent
-- Distinguishing IDS events, collected logs and SIEM alerts
+- IDS event review and log filtering
+- JSON log collection through a Wazuh agent
+- Reviewing event signatures, IP addresses, protocols, severity and action
+- Distinguishing detection from prevention/blocking
 
 ## About this portfolio
 
-This repository records practical learning and does not claim professional SOC experience. Project descriptions distinguish actions performed from outcomes that still require supporting evidence. Original screenshots and exact event details should be used wherever available; no alert, IP address or scan result is fabricated.
+This repository records practical learning and is intended to demonstrate foundational SOC skills through documented lab work and screenshots. It does not claim professional SOC experience. Project findings are limited to what is visible in the lab evidence; commands, alerts and outcomes are not added unless supported by the work performed.
