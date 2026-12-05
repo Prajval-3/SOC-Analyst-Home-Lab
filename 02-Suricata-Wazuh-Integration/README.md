@@ -2,18 +2,18 @@
 
 ## Project overview
 
-This practical documents a network-monitoring workflow using Suricata on a Kali Linux agent, Nmap-generated test traffic, and Wazuh Discover to review Suricata events.
+This practical documents a network-monitoring workflow using Nmap and Suricata on the same Kali Linux agent, with Wazuh Discover used to review the resulting Suricata events.
 
-**Tools:** Kali Linux, Suricata, Nmap, Wazuh agent, Wazuh dashboard, Oracle VirtualBox  
+**Tools:** Kali Linux, Suricata, Nmap, Wazuh agent, Wazuh manager/dashboard, Oracle VirtualBox  
 **Focus:** Network intrusion detection, event review, log filtering and SIEM visibility
 
 ## Lab workflow
 
 1. Deployed Suricata on the Kali Linux agent.
-2. Configured Suricata for the lab network and selected interface.
-3. Used Nmap-generated network activity as test traffic.
-4. Configured the Wazuh agent to collect Suricata EVE JSON from `/var/log/suricata/eve.json`.
-5. Opened Wazuh Discover and filtered the relevant alerts using `manager.name: ubuntu` and `rule.groups: suricata`.
+2. Ran Nmap from that same Kali Linux machine to generate test traffic toward another lab endpoint.
+3. Configured Suricata to monitor the lab network interface.
+4. Configured the Wazuh agent on the Kali Linux machine to collect Suricata EVE JSON from `/var/log/suricata/eve.json`.
+5. Opened Wazuh Discover and filtered the relevant events using `manager.name: ubuntu` and `rule.groups: suricata`.
 6. Reviewed the Nmap SYN-scan detection and ICMP events.
 
 ## Evidence-based findings
@@ -37,6 +37,8 @@ The following details are taken from the Wazuh Discover screenshots included bel
 | Destination IP | `192.168.0.102` |
 | Protocol / interface | `TCP / eth0` |
 
+The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The source address in the screenshot (`192.168.0.103`) matches the displayed Wazuh agent IP.
+
 The Discover view displayed **1,018 hits** for the selected 24-hour range and the manager/Suricata filters. This is the number of matching events in that view, not the number of Nmap scans.
 
 **Triage note:** The signature identifies SYN-scan activity. The event action is `allowed`; the evidence shows detection and recording, not that Suricata blocked the traffic.
@@ -54,34 +56,30 @@ The second screenshot shows **9 hits** for the selected manager and Suricata-gro
 
 These records show ICMP events between the two lab addresses. The screenshot does not establish packet loss or a connectivity failure.
 
-## Event flow
+## Lab network and event flow
 
-```text
-Nmap-generated test traffic
-          |
-          v
-Kali Linux network interface
-          |
-          v
-       Suricata
-          |
-          v
-Suricata EVE JSON event log
-/var/log/suricata/eve.json
-          |
-          v
-       Wazuh agent
-          |
-          v
-     Wazuh manager
-          |
-          v
- Wazuh Discover / alerts index
-          |
-          v
-Filter: rule.groups: suricata
-Review: signature, IPs, protocol, severity, action
+Nmap and Suricata ran on the same Kali Linux machine. The diagram below separates the network traffic path from the log-forwarding path.
+
+```mermaid
+flowchart TD
+    subgraph K["Kali Linux agent — 192.168.0.103"]
+        N["Nmap<br/>Generates test traffic"]
+        S["Suricata IDS<br/>Monitors eth0"]
+        E["Suricata EVE JSON<br/>/var/log/suricata/eve.json"]
+        A["Wazuh agent<br/>Collects JSON events"]
+        N -->|"Local test activity"| S
+        S --> E --> A
+    end
+
+    T["Other lab endpoint<br/>192.168.0.102"]
+    N -->|"TCP scan traffic over lab network"| T
+    T -. "Network traffic observed on monitored interface" .-> S
+
+    A -->|"Forwards collected events"| M["Wazuh manager<br/>ubuntu"]
+    M --> D["Wazuh Dashboard / Discover<br/>Filter: rule.groups: suricata"]
 ```
+
+The target endpoint's operating system and role are not identified in the available screenshot, so they are intentionally left unspecified.
 
 ## Screenshot evidence
 
@@ -96,8 +94,8 @@ Review: signature, IPs, protocol, severity, action
 ## What I practised
 
 - Deploying Suricata on a Linux agent.
-- Configuring the monitored lab network and interface.
-- Generating test network activity with Nmap.
+- Running Nmap from the same Kali Linux machine where Suricata was installed.
+- Configuring the monitored lab network interface.
 - Filtering Wazuh Discover events by manager and Suricata rule group.
 - Reading event signatures, source/destination IPs, protocol, severity and action.
 - Distinguishing a detected event from a blocked connection.
@@ -113,4 +111,4 @@ Review: signature, IPs, protocol, severity, action
 
 ## Learning outcome
 
-I practised following network activity from a test action through Suricata detection and into Wazuh Discover, then reviewing the event fields relevant to an initial SOC investigation. The evidence demonstrates an Nmap SYN-scan signature and ICMP events associated with the lab endpoints. This is a learning lab, not a claim of professional SOC experience.
+I practised running test network activity from the same Kali Linux machine where Suricata was deployed, reviewing the resulting detection in Wazuh Discover, and tracing the event-collection path from the Suricata EVE JSON log through the Wazuh agent to the manager. The evidence demonstrates an Nmap SYN-scan signature and ICMP events associated with the lab endpoints. This is a learning lab, not a claim of professional SOC experience.
