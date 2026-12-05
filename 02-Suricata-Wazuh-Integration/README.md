@@ -1,24 +1,26 @@
 # Suricata Network Detection with Wazuh Log Visibility
 
 ## Project overview
-This practical demonstrates a lab workflow in which Suricata monitors traffic on the Kali Linux agent, Nmap-generated traffic is used for testing, and Suricata events are reviewed in Wazuh Discover.
 
-**Tools:** Kali Linux, Suricata, Nmap, Wazuh agent, Wazuh dashboard, VirtualBox  
-**Focus:** Network intrusion detection, event triage, log filtering and SIEM visibility
+This practical documents a network-monitoring workflow using Suricata on a Kali Linux agent, Nmap-generated test traffic, and Wazuh Discover to review Suricata events.
+
+**Tools:** Kali Linux, Suricata, Nmap, Wazuh agent, Wazuh dashboard, Oracle VirtualBox  
+**Focus:** Network intrusion detection, event review, log filtering and SIEM visibility
 
 ## Lab workflow
+
 1. Deployed Suricata on the Kali Linux agent.
 2. Configured Suricata for the lab network and selected interface.
 3. Used Nmap-generated network activity as test traffic.
-4. Configured the Wazuh agent to collect Suricata EVE JSON at `/var/log/suricata/eve.json`.
-5. Opened Wazuh Discover and filtered `wazuh-alerts-*` using `manager.name: ubuntu` and `rule.groups: suricata`.
-6. Reviewed network events, including an Nmap SYN-scan detection and ICMP events.
+4. Configured the Wazuh agent to collect Suricata EVE JSON from `/var/log/suricata/eve.json`.
+5. Opened Wazuh Discover and filtered the relevant alerts using `manager.name: ubuntu` and `rule.groups: suricata`.
+6. Reviewed the Nmap SYN-scan detection and ICMP events.
 
 ## Evidence-based findings
 
-The values below are transcribed from the uploaded Wazuh Discover screenshots.
+The following details are taken from the Wazuh Discover screenshots included below.
 
-### 1. Nmap SYN scan detection
+### 1. Nmap SYN-scan detection
 
 | Field | Value visible in screenshot |
 |---|---|
@@ -31,41 +33,26 @@ The values below are transcribed from the uploaded Wazuh Discover screenshots.
 | Signature ID / revision / GID | `1000002 / 2 / 1` |
 | Severity | `3` |
 | Action | `allowed` |
-| Source IP / port | `192.168.0.103:35426` |
+| Source IP | `192.168.0.103` |
 | Destination IP | `192.168.0.102` |
-| Destination port | `1082` in one visible event; `49153` in another visible row |
 | Protocol / interface | `TCP / eth0` |
-| Visible event time | Dec 4, 2026 20:03:59.592 |
 
-The Discover view reports **1,018 hits** for the selected 24-hour range and the displayed manager/Suricata filters. This is the total number of matching Suricata-group events in that view, not 1,018 Nmap scans.
+The Discover view displayed **1,018 hits** for the selected 24-hour range and the manager/Suricata filters. This is the number of matching events in that view, not the number of Nmap scans.
 
-**Triage note:** The signature identifies SYN-scan activity. The event action is `allowed`, so the evidence shows detection/recording, not that the traffic was blocked.
+**Triage note:** The signature identifies SYN-scan activity. The event action is `allowed`; the evidence shows detection and recording, not that Suricata blocked the traffic.
 
 ### 2. ICMP events
 
-The second screenshot shows **9 hits** for the same manager and Suricata-group filters. Visible event fields include:
+The second screenshot shows **9 hits** for the selected manager and Suricata-group filters. Visible details include:
 
 - Protocol: `ICMP`
-- ICMP type: `0` and `8`
-- Endpoints: `192.168.0.102` and `192.168.0.103`
+- ICMP types: `0` and `8`
+- Lab endpoints: `192.168.0.102` and `192.168.0.103`
 - Agent: `Llinux1`, ID `002`, IP `192.168.0.103`
 - Severity: `3`
 - Action: `allowed`
 
-ICMP type 8 is an echo request and type 0 is an echo reply. The screenshot supports that ICMP events were logged between the two lab addresses; it does not establish packet loss or a connectivity failure.
-
-### 3. Separate Wazuh Security Configuration Assessment result
-
-The third screenshot is **not a Suricata detection result**. It shows Wazuh rule levels 7–11 and a CIS Distribution Independent Linux benchmark summary:
-
-- Score: `46`
-- Total checks: `190`
-- Passed: `83`
-- Failed: `97`
-- Invalid: `10`
-- Policy: CIS Distribution Independent Linux Benchmark v2.0.0
-
-This is separate endpoint security-posture evidence. It is not counted as Nmap or Suricata activity.
+These records show ICMP events between the two lab addresses. The screenshot does not establish packet loss or a connectivity failure.
 
 ## Event flow
 
@@ -93,27 +80,37 @@ Suricata EVE JSON event log
           |
           v
 Filter: rule.groups: suricata
-Review: signature, IPs, ports, protocol, severity, action
+Review: signature, IPs, protocol, severity, action
 ```
 
+## Screenshot evidence
+
+### Nmap SYN-scan detection in Wazuh
+
+![Wazuh Discover showing the Nmap SYN-scan detection](evidence/Nmap%20scan%20detected%20by%20suricata.png)
+
+### Suricata network events collected and visible in Wazuh
+
+![Wazuh Discover showing Suricata network events](evidence/logs%20generated%20by%20agent.png)
+
 ## What I practised
+
 - Deploying Suricata on a Linux agent.
 - Configuring the monitored lab network and interface.
 - Generating test network activity with Nmap.
 - Filtering Wazuh Discover events by manager and Suricata rule group.
-- Reading signature, source/destination IP, ports, protocol, severity and action.
+- Reading event signatures, source/destination IPs, protocol, severity and action.
 - Distinguishing a detected event from a blocked connection.
 - Separating Suricata network events from Wazuh Security Configuration Assessment findings.
 
 ## Accuracy notes
-- The screenshots do not show the exact Nmap command line, so no command or scan flags are claimed here.
+
+- The screenshots do not show the exact Nmap command line, so no command or scan flags are claimed.
 - The private lab addresses shown are `192.168.0.102` and `192.168.0.103`.
 - The event action is `allowed`; this project does not claim Suricata blocked the scan.
-- The third screenshot is a separate CIS benchmark/SCA result, not a Suricata alert.
+- A separate Wazuh Security Configuration Assessment/CIS benchmark screenshot was reviewed during the lab, but it is not a Suricata network alert and is not included as evidence in this project's screenshot section.
 - Hit counts depend on the selected time range and filters and may change.
 
-## Screenshot evidence
-The three original screenshots were reviewed to prepare this evidence-based analysis. The screenshot image files are not yet present in this repository; this section will be updated with their repository paths once the original image files are committed. No recreated or sample screenshots are substituted.
-
 ## Learning outcome
-I practised following network activity from a test action through Suricata detection and into Wazuh Discover, then reading the event fields needed for an initial SOC investigation. The key result is not merely installing tools: the dashboard evidence shows an Nmap SYN-scan signature and ICMP events associated with the lab endpoints.
+
+I practised following network activity from a test action through Suricata detection and into Wazuh Discover, then reviewing the event fields relevant to an initial SOC investigation. The evidence demonstrates an Nmap SYN-scan signature and ICMP events associated with the lab endpoints. This is a learning lab, not a claim of professional SOC experience.
