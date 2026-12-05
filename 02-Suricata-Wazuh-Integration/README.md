@@ -112,10 +112,8 @@ Review: signature, IPs, ports, protocol, severity, action
 - The third screenshot is a separate CIS benchmark/SCA result, not a Suricata alert.
 - Hit counts depend on the selected time range and filters and may change.
 
-## Evidence screenshots
-- `evidence/01-nmap-syn-scan-detected.webp` — Suricata-group filter and Nmap SYN-scan signature.
-- `evidence/02-suricata-icmp-events.webp` — ICMP event records between the lab endpoints.
-- `evidence/03-wazuh-sca-benchmark.webp` — separate CIS benchmark/SCA summary.
+## Screenshot evidence
+The three original screenshots were reviewed to prepare this evidence-based analysis. The screenshot image files are not yet present in this repository; this section will be updated with their repository paths once the original image files are committed. No recreated or sample screenshots are substituted.
 
 ## Learning outcome
 I practised following network activity from a test action through Suricata detection and into Wazuh Discover, then reading the event fields needed for an initial SOC investigation. The key result is not merely installing tools: the dashboard evidence shows an Nmap SYN-scan signature and ICMP events associated with the lab endpoints.
