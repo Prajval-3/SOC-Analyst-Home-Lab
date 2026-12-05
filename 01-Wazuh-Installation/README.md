@@ -1,49 +1,49 @@
-# Wazuh Installation and Configuration
+# Wazuh Installation and Endpoint Monitoring
 
-## 1. Project Overview
-This project documents my hands-on experience setting up a Security Operations Center (SOC) home lab using Wazuh SIEM.
+## Project Overview
 
-The purpose of this lab is to understand endpoint monitoring, security event collection, alert analysis, and security configuration assessment.
+This project documents the setup of a small security-monitoring home lab using Wazuh. The objective was to understand how a SIEM platform can collect endpoint information centrally and provide visibility into connected systems.
 
-## 2. Tools and Technologies
-- Wazuh Server and Dashboard
-- Ubuntu Linux
-- Windows 11
-- Kali Linux
-- Wazuh Agents
-- Oracle VirtualBox
-- PowerShell
-- Linux Terminal
+## Lab Environment
 
-## 3. Lab Setup
-- Installed Wazuh Server and Dashboard on Ubuntu Linux.
-- Installed Wazuh Agent on Windows 11 using PowerShell.
-- Installed Wazuh Agent on Kali Linux using Terminal.
-- Connected both endpoint agents to the Wazuh Server.
-- Verified agent connectivity through the Wazuh Dashboard.
+| Component | Details |
+|---|---|
+| SIEM platform | Wazuh |
+| Server | Ubuntu Linux virtual machine |
+| Endpoints | Windows 11 and Kali Linux virtual machines |
+| Endpoint software | Wazuh Agent |
+| Virtualization | Oracle VirtualBox |
+| Configuration tools | PowerShell and Linux terminal |
 
-## 4. Installation and Configuration
-- Installed and accessed the Wazuh dashboard.
-- Connected Windows and Linux agents.
-- Checked agent connectivity and status.
-- Explored security monitoring dashboards.
+## Work Completed
 
-## 5. Initial Observations
-- Successfully accessed the Wazuh dashboard.
-- Observed connected endpoint agents.
-- Explored security alerts and event information.
-- Viewed security configuration assessment results.
+1. Installed the Wazuh server and accessed its dashboard from the Ubuntu environment.
+2. Installed and configured a Wazuh agent on the Windows 11 endpoint.
+3. Installed and configured a Wazuh agent on the Kali Linux endpoint.
+4. Connected both agents to the Wazuh server.
+5. Checked the agent connection status in the Wazuh dashboard.
 
-## 6. Learning Outcomes
-Through this practical exercise, I learned the basics of:
-- SIEM monitoring
-- Endpoint monitoring
-- Security event collection
-- Security alerts
-- Configuration assessment
+## Verification Evidence
 
-## 7. Screenshots
-![Wazuh Agents Status](01-wazuh-agents-status.png))
+The screenshot below records the Wazuh dashboard's agent-status view and is included as evidence of the endpoint connection check.
 
-## 8. Conclusion
-This exercise helped me understand how Wazuh can be used for centralized security monitoring in a SOC environment.
+![Wazuh agents status](01-wazuh-agents-status.png)
+
+## What I Learned
+
+- The role of a SIEM platform in centralized security monitoring.
+- How endpoint agents communicate with a central Wazuh server.
+- Why endpoint visibility and log collection matter in a SOC.
+- How to check whether monitored endpoints are connected through the dashboard.
+
+## Tools Used
+
+Wazuh, Ubuntu Linux, Windows 11, Kali Linux, Oracle VirtualBox, PowerShell and Linux terminal.
+
+## Scope and Limitations
+
+This write-up documents the installation, agent setup and connectivity check completed in this lab. It does not claim that I created custom detection rules, generated a particular security alert, or completed incident-response validation as part of this exercise. Those activities will be documented separately when supported by lab evidence.
+
+## Conclusion
+
+This exercise gave me practical exposure to deploying Wazuh and connecting Windows and Linux endpoints for centralized monitoring. It forms the foundation for my further SOC lab work.
