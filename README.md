@@ -14,7 +14,7 @@ Set up a Wazuh monitoring environment, connected Windows 11 and Kali Linux agent
 
 ### 02. Suricata Network Detection with Wazuh Log Visibility
 
-Deployed Suricata on a Kali Linux agent, used Nmap-generated network activity as test traffic, configured Wazuh collection of Suricata EVE JSON events, and reviewed the resulting records in Wazuh Discover.
+Ran Nmap on the same Kali Linux machine where Suricata was installed, then reviewed the resulting Suricata events in Wazuh Discover. The project documents EVE JSON log collection through the Wazuh agent.
 
 [View project documentation and screenshots](./02-Suricata-Wazuh-Integration/README.md)
 
