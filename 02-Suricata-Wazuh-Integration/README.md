@@ -1,70 +1,80 @@
-# Suricata + Wazuh Log Collection
+# Suricata Network Detection and Wazuh Log Monitoring
 
-## Project Overview
+## Project objective
 
-This lab documents configuring Suricata on a Linux virtual machine and configuring the Wazuh agent to read Suricata's EVE JSON log. The goal was to understand how network security monitoring events can be collected centrally for SOC visibility.
+This practical explores how network activity can be inspected by Suricata and how Suricata event logs can be collected by a Wazuh agent. The lab work included deploying Suricata on the Kali Linux agent, configuring the monitored lab network, and using Nmap-generated network activity as test traffic.
 
-## Tools and Environment
+This is a hands-on learning lab for SOC Analyst L1 skills: network monitoring, IDS rules, event logs and centralized visibility.
 
-- Suricata
-- Emerging Threats rule set
-- Wazuh agent
-- Linux terminal
-- Ubuntu-based virtual lab environment
-- Network interface configured in the Suricata YAML file: `enp0s3`
+## Lab components
 
-## Work Documented
+- **Kali Linux:** agent machine where Suricata was deployed.
+- **Suricata:** network intrusion detection / monitoring tool.
+- **Nmap:** used to generate network reconnaissance traffic in the lab.
+- **Emerging Threats rules:** rule set installed for Suricata.
+- **Wazuh agent:** configured to monitor Suricata's EVE JSON log.
+- **VirtualBox network:** lab network/interface configuration.
 
-1. Added the OISF stable package repository and installed Suricata.
-2. Downloaded and extracted the Emerging Threats rules archive used in the lab.
-3. Placed the rule files in the Suricata rules directory.
-4. Edited `suricata.yaml` to set the lab network configuration, rule path, rule-file loading, statistics setting and AF-PACKET interface.
-5. Restarted the Suricata service after configuration.
-6. Edited the Wazuh agent configuration (`ossec.conf`) to monitor `/var/log/suricata/eve.json` as JSON log input.
-7. Restarted the Wazuh agent after the log-collection configuration change.
+## Practical workflow
 
-## Data Flow
+1. Installed Suricata on the Kali Linux agent.
+2. Downloaded and installed the Emerging Threats rule set used in the exercise.
+3. Updated Suricata configuration, including the lab network setting (HOME_NET), rule directory and network interface.
+4. Started/restarted Suricata after applying the configuration.
+5. Used Nmap network activity in the lab to generate traffic for monitoring.
+6. Configured the Wazuh agent to read Suricata's JSON event log at `/var/log/suricata/eve.json`.
+7. Restarted the Wazuh agent after changing its log-collection configuration.
+
+## Detection and log flow
 
 ```text
-Network traffic
-     |
-     v
-Suricata
-     |
-     v
-EVE JSON log
-/var/log/suricata/eve.json
-     |
-     v
-Wazuh agent
-     |
-     v
-Wazuh manager / dashboard
+Nmap activity / lab network traffic
+                 |
+                 v
+       Kali Linux network interface
+                 |
+                 v
+             Suricata
+        (rules inspect traffic)
+                 |
+                 v
+       EVE JSON event log
+ /var/log/suricata/eve.json
+                 |
+                 v
+           Wazuh agent
+                 |
+                 v
+       Wazuh manager / dashboard
 ```
 
-## SOC Concepts Practised
+## What this practical demonstrates
 
-- Network Security Monitoring (NSM)
-- Signature-based network inspection
-- Rule-file configuration
-- JSON event logging
-- Forwarding endpoint log data to a central monitoring platform
-- Understanding the difference between log collection and alert generation
+- Deploying a network monitoring tool on a Linux agent.
+- Configuring the monitored network range and interface.
+- Using Nmap-generated traffic as input for a network monitoring exercise.
+- Understanding how IDS rules are used to inspect network activity.
+- Configuring JSON log collection through a Wazuh agent.
+- Understanding the difference between a Suricata event, a collected log and a Wazuh-generated alert.
 
-## Important Validation Boundary
+## Important distinction
 
-Configuring the Wazuh agent to read the EVE JSON file is a log-collection step. It does **not by itself prove** that Suricata events were successfully received in the Wazuh dashboard or that Wazuh generated alerts from them.
+Suricata can write events to its EVE JSON log. The Wazuh agent can be configured to collect that file. These steps alone do not prove that every event reached the Wazuh dashboard or that Wazuh generated a corresponding alert. Those outcomes should only be claimed when the actual dashboard or alert evidence confirms them.
 
-This documentation records the installation and configuration steps performed. Dashboard ingestion and alert-generation results are not claimed here without supporting verification evidence.
+## Configuration and security note
 
-## Configuration Note
+The lab configuration included a rule-file permission command using `chmod 777`. This is recorded as part of the exercise, not recommended for production. Production systems should use restrictive ownership and permissions appropriate to the Suricata service.
 
-One of the recorded setup commands applied very permissive `777` permissions to rule files. This is documented as part of the lab history, not recommended as a secure production setting. File permissions should follow least privilege and the requirements of the Suricata service.
+## Evidence and analysis
 
-## Learning Outcome
+The original terminal captures from the practical should be stored here and referenced below once they are available in this repository. The exact Nmap command, target IP, Suricata alert text, timestamps and event fields must be transcribed from those original captures rather than guessed.
 
-This exercise helped me understand the relationship between a Network Intrusion Detection System (NIDS), its event log, an endpoint agent and centralized SIEM monitoring.
+Planned evidence filenames (use the original screenshots, not recreated examples):
 
-## Evidence
+- `evidence/01-suricata-kali-configuration.png`
+- `evidence/02-nmap-lab-activity.png`
+- `evidence/03-suricata-alert-or-event-output.png`
 
-Screenshots and additional validation evidence will be added when the original lab captures are available in the repository.
+## Learning outcome
+
+This practical helped me connect network reconnaissance activity with IDS monitoring and centralized log collection. It provided experience with the relationship between Nmap, Suricata, EVE JSON logs and the Wazuh agent in a small virtual lab.
