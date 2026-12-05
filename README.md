@@ -11,8 +11,13 @@ Set up a Wazuh server and dashboard in an Ubuntu virtual machine, connected Wind
 
 [View project documentation](./01-Wazuh-Installation/README.md)
 
-### Additional practical work
-Further documentation for my Suricata + Wazuh, Nmap and Wazuh detection-engineering exercises will be added as the project evidence and write-ups are organized.
+### 02. Suricata + Wazuh Log Collection
+Documented Suricata installation and configuration, followed by configuring the Wazuh agent to read Suricata's EVE JSON log. The write-up distinguishes log collection from verified alert generation.
+
+[View project documentation](./02-Suricata-Wazuh-Integration/README.md)
+
+### Further Practical Work
+Nmap reconnaissance and Wazuh detection-engineering exercises are part of my learning roadmap. I will add separate project write-ups as their commands, test results and supporting evidence are organized.
 
 ## Tools and Technologies
 
