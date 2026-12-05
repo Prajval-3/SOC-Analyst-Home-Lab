@@ -18,6 +18,12 @@ Deployed Suricata on a Kali Linux agent, used Nmap-generated network activity as
 
 [View project documentation and screenshots](./02-Suricata-Wazuh-Integration/README.md)
 
+### 03. Nmap Alert Investigation Report
+
+An evidence-based initial triage report documenting the Nmap SYN-scan signature, observed event fields, assessment, limitations and recommended follow-up investigation steps.
+
+[View alert investigation report](./03-Nmap-Alert-Investigation/README.md)
+
 ## Tools and technologies
 
 - **SIEM and centralized monitoring:** Wazuh
@@ -35,6 +41,7 @@ Deployed Suricata on a Kali Linux agent, used Nmap-generated network activity as
 - IDS event review and log filtering
 - JSON log collection through a Wazuh agent
 - Reviewing event signatures, IP addresses, protocols, severity and action
+- Initial alert triage and evidence-based reporting
 - Distinguishing detection from prevention/blocking
 
 ## About this portfolio
