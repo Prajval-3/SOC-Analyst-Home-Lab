@@ -23,6 +23,8 @@
 
 The Wazuh Discover screenshot shows a Suricata event with the signature `NMAP SYN scan detected`. The event identifies TCP SYN-scan activity from the source address `192.168.0.103` toward the destination address `192.168.0.102`.
 
+The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The screenshot lists `192.168.0.103` as both the source IP and the Wazuh agent IP. The destination is another lab endpoint; its operating system and role are not identified in the available evidence.
+
 The screenshot shows the event action as `allowed`. Therefore, this evidence supports that the activity was detected and recorded; it does not show that the traffic was blocked.
 
 ## 3. Evidence reviewed
@@ -40,15 +42,15 @@ The Discover view displayed 1,018 matching hits for the selected 24-hour time ra
 
 **Assessment: Network scanning activity detected; intent not established.**
 
-A SYN-scan signature can indicate host or service discovery. In this lab, Nmap-generated test traffic was used, but the screenshot alone does not establish whether a similar event in another environment would be authorized or malicious.
+A SYN-scan signature can indicate host or service discovery. In this lab, Nmap-generated test traffic was run from the Kali Linux machine hosting Suricata. The screenshot supports that the source address was `192.168.0.103`, but does not independently establish the authorization status of the activity.
 
-The source and destination are private lab addresses. The event action is `allowed`, so the screenshot does not demonstrate prevention or blocking.
+The event action is `allowed`, so the screenshot does not demonstrate prevention or blocking.
 
 ## 5. Recommended investigation steps
 
 These are recommended next steps for an analyst; they are not claimed as completed actions in this lab.
 
-1. **Validate the source:** Confirm which lab host owns `192.168.0.103` and whether the scan was expected or authorized.
+1. **Validate the source:** Confirm that the Nmap activity from the Kali Linux host (`192.168.0.103`) was expected and authorized.
 2. **Confirm the target:** Identify the system using `192.168.0.102` and whether it was an intended scan target.
 3. **Review the time window:** Examine surrounding Suricata and Wazuh events to establish whether the activity was isolated or part of a wider sequence.
 4. **Inspect available event details:** If the underlying records contain them, review destination ports, packet counts, TCP flags and timestamps. The screenshot does not provide the exact Nmap command or scan flags.
@@ -63,13 +65,14 @@ These are recommended next steps for an analyst; they are not claimed as complet
 - The severity value `3` is reproduced from the screenshot and is not independently interpreted as a business-impact rating.
 - The 1,018-hit count depends on the selected dashboard time range and filters.
 - The separate Wazuh Security Configuration Assessment/CIS benchmark result is not part of this Nmap alert investigation.
+- The destination endpoint's operating system and role are not established by the evidence.
 - The report documents a learning lab and does not claim a real-world incident or professional SOC response.
 
 ## 7. Investigation conclusion
 
-The lab evidence demonstrates that Suricata generated an Nmap SYN-scan detection event that was visible in Wazuh Discover. The event included source and destination IP addresses, TCP protocol, severity `3`, and action `allowed`.
+The lab evidence demonstrates that Suricata generated an Nmap SYN-scan detection event that was visible in Wazuh Discover. Nmap was run on the same Kali Linux machine where Suricata was installed. The event included source and destination IP addresses, TCP protocol, severity `3`, and action `allowed`.
 
-The alert was successfully observed and its key fields reviewed. Whether the activity should be treated as benign or malicious depends on authorization and further contextual investigation; the available screenshot evidence alone is not sufficient to make that determination.
+The alert was observed and its key fields reviewed. Whether the activity should be treated as benign or malicious depends on authorization and further contextual investigation; the available screenshot evidence alone is not sufficient to make that determination.
 
 ## 8. Skills practised
 
