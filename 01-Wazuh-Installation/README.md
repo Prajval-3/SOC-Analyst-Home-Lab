@@ -27,7 +27,7 @@ This project documents the setup of a small security-monitoring home lab using W
 
 The screenshot below records the Wazuh dashboard's agent-status view and is included as evidence of the endpoint connection check.
 
-![Wazuh agents status](01-wazuh-agents-status.png)
+![Wazuh agents status](screenshots/01-wazuh-agents-status.png)
 
 ## What I Learned
 
