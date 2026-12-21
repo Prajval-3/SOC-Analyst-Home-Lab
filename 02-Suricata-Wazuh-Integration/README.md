@@ -58,9 +58,9 @@ These records show ICMP events between the two lab addresses. The screenshot doe
 
 ## Configuration details and evidence gaps
 
-The retained notes identify the Suricata EVE JSON file as `/var/log/suricata/eve.json` and the monitored interface as `eth0`. The Wazuh Discover evidence shows the Nmap signature ID `1000002` (revision `2`, GID `1`) and severity `3`; the root project notes also identify an ICMP test signature with SID `1000001`.
+The available screenshots show the Suricata EVE JSON path `/var/log/suricata/eve.json`, the monitored interface `eth0`, and an Nmap alert signature ID `1000002` (revision `2`, GID `1`) with severity `3`. These are observed event/configuration details, not a copy of the local rule definitions.
 
-The original `local.rules` file and a complete copy of the Wazuh agent's `<localfile>` configuration are not present in the retained public evidence. For that reason, this README records the observed signature identifiers and log path but does not reconstruct the exact rule body or claim an exact configuration block. The exact Nmap command is also not visible in the retained screenshot.
+The original `local.rules` file and a complete copy of the Wazuh agent's `<localfile>` setting were not supplied. I have not recreated either configuration. The exact Nmap command is also not visible in the screenshots.
 
 ## Lab network and event flow
 
@@ -91,11 +91,11 @@ The target endpoint's operating system and role are not identified in the availa
 
 ### Nmap SYN-scan detection in Wazuh
 
-![Wazuh Discover showing the Nmap SYN-scan detection](evidence/Nmap%20scan%20detected%20by%20suricata.png)
+![Wazuh Discover showing the Nmap SYN-scan detection](evidence/nmap-scan-detected-by-suricata.png)
 
 ### Suricata network events collected and visible in Wazuh
 
-![Wazuh Discover showing Suricata network events](evidence/logs%20generated%20by%20agent.png)
+![Wazuh Discover showing Suricata network events](evidence/logs-generated-by-agent.png)
 
 ## What I practised
 
