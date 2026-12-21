@@ -4,6 +4,28 @@ A hands-on cybersecurity portfolio documenting practical work in endpoint monito
 
 **Career focus:** Entry-level SOC Analyst (L1) | Junior Security Analyst
 
+## Lab architecture
+
+```mermaid
+flowchart LR
+  W[Windows 11 endpoint / Sysmon] -->|Endpoint events| M[Wazuh manager on Ubuntu]
+  K[Kali Linux agent] -->|Agent events| M
+  N[Nmap test activity] --> S[Suricata IDS on Kali]
+  S --> E[Suricata EVE JSON]
+  E --> K
+  M --> D[Wazuh Dashboard / Discover]
+```
+
+The diagram shows the documented components and intended telemetry flow. It does not claim that every integration or end-to-end route has been re-tested.
+
+## Evidence highlights
+
+![Wazuh agent status](01-Wazuh-Installation/screenshots/01-wazuh-agents-status.png)
+
+![Suricata Nmap detection](02-Suricata-Wazuh-Integration/evidence/Nmap%20scan%20detected%20by%20suricata.png)
+
+![Suricata event log evidence](02-Suricata-Wazuh-Integration/evidence/logs%20generated%20by%20agent.png)
+
 ## Projects
 
 ### 01. Wazuh Installation and Endpoint Monitoring
