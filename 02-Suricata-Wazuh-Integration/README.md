@@ -56,6 +56,12 @@ The second screenshot shows **9 hits** for the selected manager and Suricata-gro
 
 These records show ICMP events between the two lab addresses. The screenshot does not establish packet loss or a connectivity failure.
 
+## Configuration details and evidence gaps
+
+The retained notes identify the Suricata EVE JSON file as `/var/log/suricata/eve.json` and the monitored interface as `eth0`. The Wazuh Discover evidence shows the Nmap signature ID `1000002` (revision `2`, GID `1`) and severity `3`; the root project notes also identify an ICMP test signature with SID `1000001`.
+
+The original `local.rules` file and a complete copy of the Wazuh agent's `<localfile>` configuration are not present in the retained public evidence. For that reason, this README records the observed signature identifiers and log path but does not reconstruct the exact rule body or claim an exact configuration block. The exact Nmap command is also not visible in the retained screenshot.
+
 ## Lab network and event flow
 
 Nmap and Suricata ran on the same Kali Linux machine. The diagram below separates the network traffic path from the log-forwarding path.
