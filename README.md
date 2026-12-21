@@ -47,6 +47,10 @@ An evidence-based initial triage report documenting the Nmap SYN-scan signature,
 - Initial alert triage and evidence-based reporting
 - Distinguishing detection from prevention/blocking
 
+## Related investigation
+
+For the Splunk and Windows event investigation, see the [SOC Investigation Portfolio](https://github.com/Prajval-3/SOC-Investigation).
+
 ## About this portfolio
 
 This repository records practical learning and is intended to demonstrate foundational SOC skills through documented lab work and screenshots. It does not claim professional SOC experience. Project findings are limited to what is visible in the lab evidence; commands, alerts and outcomes are not added unless supported by the work performed.
