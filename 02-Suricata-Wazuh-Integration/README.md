@@ -37,7 +37,7 @@ The following details are taken from the Wazuh Discover screenshots included bel
 | Destination IP | `REDACTED (private lab address)` |
 | Protocol / interface | `TCP / eth0` |
 
-The screenshot identifies the Kali lab agent as the source. The exact Nmap command and scan target are not visible in the available screenshots, so neither is specified here.
+The screenshot identifies the Kali lab agent as the source. The exact Nmap command and scan target are not visible in the screenshots, so neither is specified here.
 
 The Discover view displayed **1,018 hits** for the selected 24-hour range and the manager/Suricata filters. This is the number of matching events in that view, not the number of Nmap scans.
 
@@ -58,7 +58,7 @@ These records show ICMP events between the two lab addresses. The screenshot doe
 
 ## Configuration details and evidence gaps
 
-The available screenshots show the Suricata EVE JSON path `/var/log/suricata/eve.json`, the monitored interface `eth0`, and an Nmap alert signature ID `1000002` (revision `2`, GID `1`) with severity `3`. These are observed event/configuration details, not a copy of the local rule definitions.
+The screenshots show the Suricata EVE JSON path `/var/log/suricata/eve.json`, the monitored interface `eth0`, and an Nmap alert signature ID `1000002` (revision `2`, GID `1`) with severity `3`. These are observed event/configuration details, not a copy of the local rule definitions.
 
 The original `local.rules` file and a complete copy of the Wazuh agent's `<localfile>` setting were not supplied. I have not recreated either configuration. The exact Nmap command is also not visible in the screenshots.
 
