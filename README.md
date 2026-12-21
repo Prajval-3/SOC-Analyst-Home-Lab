@@ -37,7 +37,7 @@ The diagram shows the documented components and intended telemetry flow. It does
 - [Wazuh alert ticketing with Jira](./06-Jira-Alert-Ticketing/README.md)
 - [Windows 11 CIS assessment](./07-Windows-CIS-Assessment/README.md)
 
-These sections include only details supported by the available notes and screenshots. Some original screenshots are not copied because they need a privacy review or a cleaner retake.
+These sections include only details supported by the available notes and screenshots. Some original screenshots still need a privacy check or a cleaner crop before they can be published here.
 
 ## Projects
 
@@ -54,7 +54,6 @@ Ran Nmap on the same Kali Linux machine where Suricata was installed, then revie
 [View project documentation and screenshots](./02-Suricata-Wazuh-Integration/README.md)
 
 **Lab details:** Ubuntu VM hosting the Wazuh manager/dashboard and a Kali Linux VM running the Wazuh agent and Suricata 8.0.8. The lab used the EVE JSON log at `/var/log/suricata/eve.json`. The screenshots show an Nmap SYN-scan alert. Private lab IP addresses are omitted from this public README. The project documentation distinguishes detection from traffic blocking.
-
 
 ### 03. Nmap Alert Investigation Report
 
