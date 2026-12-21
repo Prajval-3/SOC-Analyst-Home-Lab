@@ -37,7 +37,7 @@ The following details are taken from the Wazuh Discover screenshots included bel
 | Destination IP | `REDACTED (private lab address)` |
 | Protocol / interface | `TCP / eth0` |
 
-The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The source shown in the original screenshot matches the Wazuh agent; the private address is redacted in this public copy.
+The screenshot identifies the Kali lab agent as the source. The exact Nmap command and scan target are not visible in the retained evidence, so neither is specified here.
 
 The Discover view displayed **1,018 hits** for the selected 24-hour range and the manager/Suricata filters. This is the number of matching events in that view, not the number of Nmap scans.
 
@@ -109,7 +109,7 @@ The target endpoint's operating system and role are not identified in the availa
 
 ## Accuracy notes
 
-- The screenshots do not show the exact Nmap command line, so no command or scan flags are claimed.
+- The screenshots do not show the exact Nmap command line or scan target, so neither is claimed.
 - Private lab IP addresses are redacted in this public copy.
 - The event action is `allowed`; this project does not claim Suricata blocked the scan.
 - A separate Wazuh Security Configuration Assessment/CIS benchmark screenshot was reviewed during the lab, but it is not a Suricata network alert and is not included as evidence in this project's screenshot section.
