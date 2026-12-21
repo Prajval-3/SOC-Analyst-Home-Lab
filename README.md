@@ -26,6 +26,15 @@ The diagram shows the documented components and intended telemetry flow. It does
 
 ![Suricata event log evidence](02-Suricata-Wazuh-Integration/evidence/logs%20generated%20by%20agent.png)
 
+## Additional practical work
+
+- [Sysmon events in Wazuh](./04-Sysmon-Wazuh/README.md)
+- [File Integrity Monitoring with Wazuh](./05-File-Integrity-Monitoring/README.md)
+- [Wazuh alert ticketing with Jira](./06-Jira-Alert-Ticketing/README.md)
+- [Windows 11 CIS assessment](./07-Windows-CIS-Assessment/README.md)
+
+These sections contain only the details supported by retained notes and screenshots. Some original evidence images remain in the monitoring repository because they have not yet been re-inspected for private details before republication.
+
 ## Projects
 
 ### 01. Wazuh Installation and Endpoint Monitoring
