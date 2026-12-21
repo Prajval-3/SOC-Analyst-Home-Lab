@@ -8,7 +8,7 @@ I used Wazuh Syscheck to monitor file changes on the Kali Linux agent and review
 
 The Wazuh view was filtered with `rule.groups:syscheck` and `agent.id:002`. The agent was displayed as `Linux1`. Visible events included file additions for `demo5.txt`, `demo2.txt` and `malware2.sh`, plus temporary-file add/delete activity. The filename `malware2.sh` alone does not prove that the file was malicious.
 
-The screenshot of the configuration is retained in the original monitoring repository. It is not copied here because the screenshot has not been independently re-inspected for private details in this pass.
+The original configuration screenshot is not included because desktop labels are visible behind the terminal text. A clean screenshot is needed.
 
 ## SOC L1 relevance
 
