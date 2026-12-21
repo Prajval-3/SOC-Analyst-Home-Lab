@@ -53,7 +53,7 @@ Ran Nmap on the same Kali Linux machine where Suricata was installed, then revie
 
 [View project documentation and screenshots](./02-Suricata-Wazuh-Integration/README.md)
 
-**Lab details:** Ubuntu VM hosting the Wazuh manager/dashboard and a Kali Linux VM running the Wazuh agent and Suricata 8.0.8. The lab used the EVE JSON log at `/var/log/suricata/eve.json`. The documented local rules include an ICMP test signature (`sid:1000001`) and an Nmap SYN signature (`sid:1000002`). Private lab IP addresses are omitted from this public README. The project documentation distinguishes detection from traffic blocking.
+**Lab details:** Ubuntu VM hosting the Wazuh manager/dashboard and a Kali Linux VM running the Wazuh agent and Suricata 8.0.8. The lab used the EVE JSON log at `/var/log/suricata/eve.json`. The screenshots show an Nmap SYN-scan alert. Private lab IP addresses are omitted from this public README. The project documentation distinguishes detection from traffic blocking.
 
 
 ### 03. Nmap Alert Investigation Report
