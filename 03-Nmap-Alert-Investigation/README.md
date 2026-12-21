@@ -23,7 +23,7 @@
 
 The Wazuh Discover screenshot shows a Suricata event with the signature `NMAP SYN scan detected`. The event identifies TCP SYN-scan activity from the Kali lab agent toward another private lab endpoint. The original private addresses are redacted in this public copy.
 
-The screenshot lists the Kali lab agent as the source and another private lab endpoint as the destination. The scan target's identity is not established by the retained evidence.
+The screenshot lists the Kali lab agent as the source and another private lab endpoint as the destination. The scan target's identity is not established by the available screenshots.
 
 The screenshot shows the event action as `allowed`. Therefore, this evidence supports that the activity was detected and recorded; it does not show that the traffic was blocked.
 
