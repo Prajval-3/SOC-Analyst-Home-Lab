@@ -20,5 +20,4 @@ I can use process-creation telemetry to review image paths, command lines, paren
 
 ## Evidence limitations
 
-The exact Windows Sysmon installation command, full Sysmon XML configuration and complete Wazuh agent configuration are not reproduced here because the retained public evidence does not provide a complete, verified copy. I do not claim a specific Sysmon rule set or full detection coverage.
-
+The exact Windows Sysmon installation command, full Sysmon XML configuration and complete Wazuh agent configuration are not reproduced here because the public screenshots and notes do not provide a complete, verified copy. I do not claim a specific Sysmon rule set or full detection coverage.
