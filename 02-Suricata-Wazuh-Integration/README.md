@@ -27,14 +27,14 @@ The following details are taken from the Wazuh Discover screenshots included bel
 | Manager | `ubuntu` |
 | Agent name | `Llinux1` (as displayed) |
 | Agent ID | `002` |
-| Agent IP | `192.168.0.103` |
+| Agent IP | `REDACTED (private lab address)` |
 | Event type | `alert` |
 | Signature | `NMAP SYN scan detected` |
 | Signature ID / revision / GID | `1000002 / 2 / 1` |
 | Severity | `3` |
 | Action | `allowed` |
-| Source IP | `192.168.0.103` |
-| Destination IP | `192.168.0.102` |
+| Source IP | `REDACTED (private lab address)` |
+| Destination IP | `REDACTED (private lab address)` |
 | Protocol / interface | `TCP / eth0` |
 
 The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The source address in the screenshot (`192.168.0.103`) matches the displayed Wazuh agent IP.
@@ -49,8 +49,8 @@ The second screenshot shows **9 hits** for the selected manager and Suricata-gro
 
 - Protocol: `ICMP`
 - ICMP types: `0` and `8`
-- Lab endpoints: `192.168.0.102` and `192.168.0.103`
-- Agent: `Llinux1`, ID `002`, IP `192.168.0.103`
+- Lab endpoints: two private lab addresses (values redacted)
+- Agent: `Llinux1`, ID `002`; private IP redacted
 - Severity: `3`
 - Action: `allowed`
 
@@ -62,7 +62,7 @@ Nmap and Suricata ran on the same Kali Linux machine. The diagram below separate
 
 ```mermaid
 flowchart TD
-    subgraph K["Kali Linux agent — 192.168.0.103"]
+    subgraph K["Kali Linux agent — private IP redacted"]
         N["Nmap<br/>Generates test traffic"]
         S["Suricata IDS<br/>Monitors eth0"]
         E["Suricata EVE JSON<br/>/var/log/suricata/eve.json"]
@@ -71,7 +71,7 @@ flowchart TD
         S --> E --> A
     end
 
-    T["Other lab endpoint<br/>192.168.0.102"]
+    T["Other lab endpoint<br/>private IP redacted"]
     N -->|"TCP scan traffic over lab network"| T
     T -. "Network traffic observed on monitored interface" .-> S
 
@@ -104,7 +104,7 @@ The target endpoint's operating system and role are not identified in the availa
 ## Accuracy notes
 
 - The screenshots do not show the exact Nmap command line, so no command or scan flags are claimed.
-- The private lab addresses shown are `192.168.0.102` and `192.168.0.103`.
+- Private lab IP addresses are redacted in this public copy.
 - The event action is `allowed`; this project does not claim Suricata blocked the scan.
 - A separate Wazuh Security Configuration Assessment/CIS benchmark screenshot was reviewed during the lab, but it is not a Suricata network alert and is not included as evidence in this project's screenshot section.
 - Hit counts depend on the selected time range and filters and may change.
