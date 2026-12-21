@@ -9,9 +9,9 @@
 | Manager | `ubuntu` |
 | Agent name | `Llinux1` (as displayed) |
 | Agent ID | `002` |
-| Agent IP | `192.168.0.103` |
-| Source IP | `192.168.0.103` |
-| Destination IP | `192.168.0.102` |
+| Agent IP | `REDACTED (private lab address)` |
+| Source IP | `REDACTED (private lab address)` |
+| Destination IP | `REDACTED (private lab address)` |
 | Protocol | TCP |
 | Severity | `3` |
 | Action | `allowed` |
@@ -21,9 +21,9 @@
 
 ## 2. Alert overview
 
-The Wazuh Discover screenshot shows a Suricata event with the signature `NMAP SYN scan detected`. The event identifies TCP SYN-scan activity from the source address `192.168.0.103` toward the destination address `192.168.0.102`.
+The Wazuh Discover screenshot shows a Suricata event with the signature `NMAP SYN scan detected`. The event identifies TCP SYN-scan activity from the Kali lab agent toward another private lab endpoint. The original private addresses are redacted in this public copy.
 
-The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The screenshot lists `192.168.0.103` as both the source IP and the Wazuh agent IP. The destination is another lab endpoint; its operating system and role are not identified in the available evidence.
+The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The screenshot lists the Kali lab agent as the source; its private IP is redacted here. The destination is another lab endpoint; its operating system and role are not identified in the available evidence.
 
 The screenshot shows the event action as `allowed`. Therefore, this evidence supports that the activity was detected and recorded; it does not show that the traffic was blocked.
 
@@ -42,7 +42,7 @@ The Discover view displayed 1,018 matching hits for the selected 24-hour time ra
 
 **Assessment: Network scanning activity detected; intent not established.**
 
-A SYN-scan signature can indicate host or service discovery. In this lab, Nmap-generated test traffic was run from the Kali Linux machine hosting Suricata. The screenshot supports that the source address was `192.168.0.103`, but does not independently establish the authorization status of the activity.
+A SYN-scan signature can indicate host or service discovery. In this lab, Nmap-generated test traffic was run from the Kali Linux machine hosting Suricata. The screenshot supports that the source was the Kali lab host, but does not independently establish the authorization status of the activity.
 
 The event action is `allowed`, so the screenshot does not demonstrate prevention or blocking.
 
@@ -50,8 +50,8 @@ The event action is `allowed`, so the screenshot does not demonstrate prevention
 
 These are recommended next steps for an analyst; they are not claimed as completed actions in this lab.
 
-1. **Validate the source:** Confirm that the Nmap activity from the Kali Linux host (`192.168.0.103`) was expected and authorized.
-2. **Confirm the target:** Identify the system using `192.168.0.102` and whether it was an intended scan target.
+1. **Validate the source:** Confirm that the Nmap activity from the Kali Linux host was expected and authorized.
+2. **Confirm the target:** Identify the destination lab system and whether it was an intended scan target.
 3. **Review the time window:** Examine surrounding Suricata and Wazuh events to establish whether the activity was isolated or part of a wider sequence.
 4. **Inspect available event details:** If the underlying records contain them, review destination ports, packet counts, TCP flags and timestamps. The screenshot does not provide the exact Nmap command or scan flags.
 5. **Correlate endpoint activity:** Check relevant host and network logs for related activity, using the available evidence and the organization's procedures.
