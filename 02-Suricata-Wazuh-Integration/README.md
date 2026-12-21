@@ -37,7 +37,7 @@ The following details are taken from the Wazuh Discover screenshots included bel
 | Destination IP | `REDACTED (private lab address)` |
 | Protocol / interface | `TCP / eth0` |
 
-The screenshot identifies the Kali lab agent as the source. The exact Nmap command and scan target are not visible in the retained evidence, so neither is specified here.
+The screenshot identifies the Kali lab agent as the source. The exact Nmap command and scan target are not visible in the available screenshots, so neither is specified here.
 
 The Discover view displayed **1,018 hits** for the selected 24-hour range and the manager/Suricata filters. This is the number of matching events in that view, not the number of Nmap scans.
 
