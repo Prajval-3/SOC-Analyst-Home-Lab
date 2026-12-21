@@ -6,7 +6,7 @@ The original lab screenshots record a Wazuh-to-Jira integration named `custom-ji
 
 ## Security handling
 
-The public example script in the original monitoring repository was reconstructed from a screenshot. It is not a byte-for-byte copy of the original lab script and has not been tested in this pass. I do not claim that this reconstructed script works.
+The public example script in the original monitoring repository was reconstructed from a screenshot. It is not a byte-for-byte copy of the original lab script and has not been tested. I do not claim that this reconstructed script works.
 
 The original screenshots containing an API-token dialog, private Jira tenant details or account information are not copied into this repository. Credentials must be supplied outside source control.
 
