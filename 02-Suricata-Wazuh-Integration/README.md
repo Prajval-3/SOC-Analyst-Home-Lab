@@ -37,7 +37,7 @@ The following details are taken from the Wazuh Discover screenshots included bel
 | Destination IP | `REDACTED (private lab address)` |
 | Protocol / interface | `TCP / eth0` |
 
-The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The source address in the screenshot (`192.168.0.103`) matches the displayed Wazuh agent IP.
+The user confirmed that Nmap was run on the same Kali Linux machine where Suricata was installed. The source shown in the original screenshot matches the Wazuh agent; the private address is redacted in this public copy.
 
 The Discover view displayed **1,018 hits** for the selected 24-hour range and the manager/Suricata filters. This is the number of matching events in that view, not the number of Nmap scans.
 
