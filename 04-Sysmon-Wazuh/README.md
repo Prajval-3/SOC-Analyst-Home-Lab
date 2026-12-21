@@ -10,6 +10,10 @@ I configured Windows Sysmon telemetry to be collected by the Wazuh agent. The av
 - Sysmon events, including Event ID 1 process creation, were visible in Wazuh Threat Hunting.
 - A Wazuh manager/rules update screenshot records a successful manager restart and healthy service.
 
+## Screenshot evidence
+
+![Sysmon events in Wazuh Threat Hunting](evidence/sysmon-threat-hunting-events.png)
+
 ## SOC L1 relevance
 
 I can use process-creation telemetry to review image paths, command lines, parent processes, users and timestamps. A single event is a lead; I need surrounding events and endpoint context before deciding whether activity is malicious.
